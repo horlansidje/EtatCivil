@@ -2,10 +2,10 @@
 {% load static %}
 {% block titre %}Demande d'acte de mariage{% endblock %}
 {% block contenu %}
-<a href="/demandes/nouvelle/" class="btn discret compact" style="margin-left:-12px"><svg class="i" aria-hidden="true"><use href="#i-retour"/></svg>Retour</a>
-<h1 style="margin-top:6px">Demande d'acte de mariage</h1>
+<a href="/demandes/nouvelle/" class="btn discret compact btn-retour"><svg class="i" aria-hidden="true"><use href="#i-retour"/></svg>Retour</a>
+<h1 class="mt-1">Demande d'acte de mariage</h1>
 <p class="muted" id="info-brouillon" hidden>Nous avons repris le brouillon que vous aviez commencé.</p>
-<div class="stepper-grille" style="margin-top:12px">
+<div class="stepper-grille mt-3">
   <ol class="etapes-liste" aria-label="Étapes"></ol>
   <div>
     {% include "citoyen/_stepper_entete.html" %}
@@ -41,43 +41,43 @@
 {% block scripts %}
 <script src="{% static 'js/formulaires.js' %}"></script>
 <script>
-(async () => {
-  const F = Formulaires, form = EC.$("#form-mariage");
-  EC.$('[data-bloc="epoux"]').innerHTML = F.blocPersonne("epoux", { sexe: "M", cniRequise: true });
-  EC.$('[data-bloc="epouse"]').innerHTML = F.blocPersonne("epouse", { sexe: "F", cniRequise: true });
-  EC.$("#dcp").min = new Date().toISOString().slice(0, 10);
-  let moi = null;
-  try { moi = (await EC.api("/auth/moi/")).personne; } catch (e) { EC.afficherErreur(e); }
-  const role = moi.sexe === "M" ? "epoux" : "epouse";
-  const stepper = new EC.Stepper(form, {
-    cleBrouillon: "brouillon-mariage",
-    auRecap: (d) => {
-      EC.$("#recap").innerHTML =
-        F.blocRecap("L'époux", 0, F.recapPersonne(d.epoux)) +
-        F.blocRecap("L'épouse", 1, F.recapPersonne(d.epouse)) +
-        F.blocRecap("Régime et célébration", 2, [["Régime", d.regime === "POLYGAMIE" ? "Polygamie" : "Monogamie"],
-          ["Date prévue", F.date(d.date_celebration_prevue)], ["Lieu", d.lieu_celebration], ["Complément", d.commentaire]]);
-    },
-  });
-  if (stepper.brouillonRestaure) EC.$("#info-brouillon").hidden = false;
-  F.remplirAvecMoi(form, role, moi);
-  EC.$(`[data-moi="${role}"]`).hidden = false;
-  if (role === "epouse") stepper.aller(0, false);
+  (async () => {
+    const F = Formulaires, form = EC.$("#form-mariage");
+    EC.$('[data-bloc="epoux"]').innerHTML = F.blocPersonne("epoux", { sexe: "M", cniRequise: true });
+    EC.$('[data-bloc="epouse"]').innerHTML = F.blocPersonne("epouse", { sexe: "F", cniRequise: true });
+    EC.$("#dcp").min = new Date().toISOString().slice(0, 10);
+    let moi = null;
+    try { moi = (await EC.api("/auth/moi/")).personne; } catch (e) { EC.afficherErreur(e); }
+    const role = moi.sexe === "M" ? "epoux" : "epouse";
+    const stepper = new EC.Stepper(form, {
+      cleBrouillon: "brouillon-mariage",
+      auRecap: (d) => {
+        EC.$("#recap").innerHTML =
+          F.blocRecap("L'époux", 0, F.recapPersonne(d.epoux)) +
+          F.blocRecap("L'épouse", 1, F.recapPersonne(d.epouse)) +
+          F.blocRecap("Régime et célébration", 2, [["Régime", d.regime === "POLYGAMIE" ? "Polygamie" : "Monogamie"],
+            ["Date prévue", F.date(d.date_celebration_prevue)], ["Lieu", d.lieu_celebration], ["Complément", d.commentaire]]);
+      },
+    });
+    if (stepper.brouillonRestaure) EC.$("#info-brouillon").hidden = false;
+    F.remplirAvecMoi(form, role, moi);
+    EC.$(`[data-moi="${role}"]`).hidden = false;
+    if (role === "epouse") stepper.aller(0, false);
 
-  form.addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    EC.effacerErreurs(form);
-    const d = F.nettoyer(EC.lireFormulaire(form));
-    try {
-      const r = await EC.soumettre(EC.$("[data-envoi]", form), () => EC.api("/demandes/mariage/", { methode: "POST", corps: d }));
-      stepper.effacerBrouillon();
-      EC.toastApresRedirection("Demande enregistrée", `Référence ${r.reference}. Prenez rendez-vous pour les formalités.`, "/rendez-vous/");
-      location.href = `/demandes/${r.reference}/`;
-    } catch (err) {
-      // Refus du contrôle matrimonial (RG5 à RG7) : modale avec le motif et la marche à suivre.
-      EC.afficherErreur(err, form);
-    }
-  });
-})();
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      EC.effacerErreurs(form);
+      const d = F.nettoyer(EC.lireFormulaire(form));
+      try {
+        const r = await EC.soumettre(EC.$("[data-envoi]", form), () => EC.api("/demandes/mariage/", { methode: "POST", corps: d }));
+        stepper.effacerBrouillon();
+        EC.toastApresRedirection("Demande enregistrée", `Référence ${r.reference}. Prenez rendez-vous pour les formalités.`, "/rendez-vous/");
+        location.href = `/demandes/${r.reference}/`;
+      } catch (err) {
+        // Refus du contrôle matrimonial (RG5 à RG7) : modale avec le motif et la marche à suivre.
+        EC.afficherErreur(err, form);
+      }
+    });
+  })();
 </script>
 {% endblock %}
