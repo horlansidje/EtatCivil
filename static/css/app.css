@@ -1,6 +1,10 @@
 /* État civil en ligne – design system « Clean Lavender »
    Normes : WCAG 2.2 AA, cibles de 44 px, reflow à 320 px, points de rupture Material 3 (600 / 840 / 1200).
-   Aucune couleur modifiée. Sections commentées pour la maintenance. */
+   Aucune couleur modifiée. Aucun framework importé. Composants « façon Bootstrap » reproduits en CSS natif. */
+
+/* =====================================================================
+   1. VARIABLES (inchangées)
+   ===================================================================== */
 :root {
   --violet: #5f3add; --violet-fonce: #4918c8; --violet-clair: #efeaff;
   --texte: #17161f; --texte-2: #57556a; --bord: #ececf1; --fond: #f7f7fa; --blanc: #fff;
@@ -10,7 +14,9 @@
   --police: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ---- Base -------------------------------------------------------------- */
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; scroll-padding-bottom: 170px; }
@@ -31,10 +37,12 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .lien-evitement { position: absolute; left: -999px; top: 8px; background: var(--blanc); padding: 10px 14px; z-index: 100; }
 .lien-evitement:focus { left: 8px; }
 
-/* ---- Boutons et champs ------------------------------------------------ */
+/* =====================================================================
+   3. BOUTONS (façon Bootstrap : .btn, .btn.secondaire, tailles, contour, lien)
+   ===================================================================== */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
   border-radius: 9999px; border: 1px solid transparent; font: 600 15px var(--police); cursor: pointer; text-decoration: none;
-  background: var(--violet); color: var(--blanc); }
+  background: var(--violet); color: var(--blanc); transition: background .15s, color .15s, border-color .15s; }
 .btn:hover { background: var(--violet-fonce); color: var(--blanc); }
 .btn[disabled] { opacity: .55; cursor: not-allowed; }
 .btn.secondaire { background: var(--blanc); color: var(--violet-fonce); border-color: var(--violet-clair); }
@@ -44,6 +52,13 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .btn.discret:hover { background: var(--violet-clair); }
 .btn.bloc { width: 100%; }
 .btn.compact { min-height: 40px; padding: 0 14px; font-size: 14px; }
+/* Nouveaux : contour, lien, tailles façon Bootstrap */
+.btn.contour { background: transparent; color: var(--violet-fonce); border-color: var(--violet); }
+.btn.contour:hover { background: var(--violet-clair); }
+.btn.lien { background: transparent; color: var(--violet); padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+.btn.lien:hover { color: var(--violet-fonce); background: transparent; }
+.btn.grand { min-height: 56px; padding: 0 26px; font-size: 16px; }
+.btn.petit { min-height: 36px; padding: 0 12px; font-size: 13px; }
 .btn.charge, .btn[aria-busy="true"] { cursor: progress; opacity: .75; pointer-events: none; }
 .btn.charge::after, .btn[aria-busy="true"]::after {
   content: ""; width: 16px; height: 16px; border-radius: 50%;
@@ -51,12 +66,17 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 }
 @keyframes tourner { to { transform: rotate(360deg); } }
 .btn--deconnexion { margin-top: 10px; }
+
+/* Bouton-icône (hérite du rendu Bootstrap "btn-close"-like mais custom) */
 .btn-icone { width: 44px; height: 44px; border-radius: 9999px; border: 0; background: transparent; color: var(--texte);
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; text-decoration: none; }
 .btn-icone:hover { background: var(--gris-clair); }
 .btn-icone[disabled], .btn-icone[aria-busy="true"] { opacity: .55; cursor: progress; }
 .btn-icone:focus-visible { outline-offset: -3px; }
 
+/* =====================================================================
+   4. FORMULAIRES (façon Bootstrap : .champ + .flottant + .groupe)
+   ===================================================================== */
 .champ { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .champ label, .champ legend { font-weight: 600; font-size: 15px; }
 .champ .aide { font-size: 14px; color: var(--texte-2); }
@@ -79,10 +99,19 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .grille-2 { display: grid; gap: 0 16px; }
 .resume-erreurs { border: 2px solid var(--rouge); background: var(--rouge-clair); border-radius: var(--rayon); padding: 14px 16px; margin-bottom: 18px; }
 .resume-erreurs ul { margin: 6px 0 0; padding-left: 20px; }
+/* Nouveau : champ flottant façon Bootstrap */
+.champ.flottant { position: relative; }
+.champ.flottant input, .champ.flottant select, .champ.flottant textarea { padding: 18px 14px 6px; }
+.champ.flottant label { position: absolute; top: 6px; left: 14px; font-size: 12px; color: var(--texte-2); pointer-events: none; font-weight: 500; }
 
-/* ---- Cartes, badges, listes ------------------------------------------- */
+/* =====================================================================
+   5. CARTES, BADGES, LISTES (façon Bootstrap : .carte, .carte-entete, .carte-corps)
+   ===================================================================== */
 .carte { background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 18px; box-shadow: var(--ombre); }
 .carte + .carte { margin-top: 14px; }
+.carte-entete { margin: -18px -18px 14px; padding: 14px 18px; border-bottom: 1px solid var(--bord); font-weight: 700; }
+.carte-corps { margin: 0; }
+.carte-pied { margin: 14px -18px -18px; padding: 12px 18px; border-top: 1px solid var(--bord); background: var(--fond); border-radius: 0 0 var(--rayon) var(--rayon); }
 .pile > * + * { margin-top: 14px; }
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 9999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -93,6 +122,9 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .b-REJETEE, .b-REJETE, .b-ANNULE, .b-DESACTIVE, .b-ERREUR { background: var(--rouge-clair); color: var(--rouge); }
 .b-DISSOUS_DECES, .b-DISSOUS_DIVORCE, .b-INFO { background: var(--gris-clair); color: var(--texte-2); }
 .liste { list-style: none; margin: 0; padding: 0; }
+.liste-groupee { list-style: none; margin: 0; padding: 0; border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; background: var(--blanc); }
+.liste-groupee > li + li { border-top: 1px solid var(--bord); }
+.liste-groupee .ligne { border-bottom: 0; border-radius: 0; }
 .ligne { display: flex; gap: 12px; align-items: center; padding: 14px 12px; border-bottom: 1px solid var(--bord); text-decoration: none; color: inherit; min-height: 56px; border-radius: 10px; }
 .ligne:last-child { border-bottom: 0; }
 a.ligne:hover { background: var(--fond); }
@@ -116,15 +148,15 @@ a.ligne:hover { background: var(--fond); }
 .squelette::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: sq 1.4s infinite; }
 @keyframes sq { to { transform: translateX(100%); } }
 
-/* ---- Frise des statuts ------------------------------------------------ */
+/* =====================================================================
+   6. FRISE DES STATUTS + STEPPER
+   ===================================================================== */
 .frise { list-style: none; margin: 0; padding: 0; }
 .frise li { position: relative; padding: 0 0 18px 30px; }
 .frise li::before { content: ""; position: absolute; left: 7px; top: 22px; bottom: 0; width: 2px; background: var(--bord); }
 .frise li:last-child::before { display: none; }
 .frise .pt { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--violet); border: 3px solid var(--violet-clair); }
 .frise li.faite .pt { background: var(--vert); border-color: var(--vert-clair); }
-
-/* ---- Stepper ---------------------------------------------------------- */
 .stepper-entete { margin-bottom: 18px; }
 .stepper-entete .etape-n { font-size: 14px; font-weight: 700; color: var(--violet-fonce); }
 .progression { height: 6px; background: var(--gris-clair); border-radius: 9999px; margin-top: 10px; overflow: hidden; }
@@ -141,7 +173,9 @@ a.ligne:hover { background: var(--fond); }
 .recap-bloc .haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
 .brouillon-info { font-size: 13px; color: var(--texte-2); display: inline-flex; align-items: center; gap: 6px; }
 
-/* ---- Mise en page ------------------------------------------------------ */
+/* =====================================================================
+   7. MISE EN PAGE (mobile d'abord)
+   ===================================================================== */
 .app { min-height: 100vh; }
 .entete { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--blanc); border-bottom: 1px solid var(--bord); min-height: 60px; }
 .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texte); font-weight: 700; flex: 1; min-width: 0; }
@@ -152,38 +186,26 @@ a.ligne:hover { background: var(--fond); }
 .pastille--statique { position: static; margin-left: auto; }
 .pastille--nav-bas { top: 4px; right: 50%; transform: translateX(20px); }
 main.contenu { padding: 20px 16px 110px; max-width: 1040px; margin: 0 auto; }
-
-/* Marque selon le contexte : latérale sur bureau, en-tête sur mobile */
 .marque--entete { display: flex; }
 .marque--laterale { display: none; }
-
-/* Navigation latérale : liens en ul/li */
 .nav-laterale__liens { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .nav-lien { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: var(--texte); text-decoration: none; font-weight: 500; }
 .nav-lien__libelle { flex: 1; }
 .nav-lien:hover { background: var(--gris-clair); }
 .nav-lien[aria-current="page"] { background: var(--violet-clair); color: var(--violet-fonce); font-weight: 700; }
 .nav-lien:focus-visible { outline-offset: -3px; }
-
-/* Citoyen : barre flottante en bas sous 840 px */
 .nav-bas { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 30; display: flex; justify-content: space-around;
   background: var(--blanc); border: 1px solid var(--bord); border-radius: 20px; box-shadow: 0 8px 24px rgba(23,22,31,.12); padding: 6px; }
 .nav-bas__lien { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; border-radius: 14px; font-size: 12px; font-weight: 600; color: var(--texte-2); text-decoration: none; position: relative; }
 .nav-bas__lien[aria-current="page"] { background: var(--violet-clair); color: var(--violet-fonce); }
 .nav-bas__lien:focus-visible { outline-offset: -3px; }
-
-/* Conteneur principal (à droite de la nav latérale sur bureau) */
 .app__principal { min-width: 0; }
-
-/* Nav latérale masquée en mobile */
 .nav-laterale { display: none; }
 .nav-laterale .marque { flex: none; }
 .nav-laterale .profil { margin-top: auto; border: 1px solid var(--bord); border-radius: 14px; padding: 12px; font-size: 14px; }
 .nav-laterale .profil strong { display: block; }
 .nav-laterale .profil .muted { display: block; margin-bottom: 6px; }
 .btn-menu { display: none; }
-
-/* Agent / admin : menu repliable sous 840 px */
 .app--bureau .nav-bas, .app.bureau .nav-bas { display: none; }
 .app--bureau .btn-menu, .app.bureau .btn-menu { display: inline-flex; }
 .app--bureau main.contenu, .app.bureau main.contenu { padding-bottom: 40px; max-width: 1400px; }
@@ -193,7 +215,9 @@ main.contenu { padding: 20px 16px 110px; max-width: 1040px; margin: 0 auto; }
 .voile { position: fixed; inset: 0; background: rgba(23,22,31,.45); z-index: 45; }
 .voile[hidden] { display: none; }
 
-/* ---- Tableaux (agent) -------------------------------------------------- */
+/* =====================================================================
+   8. TABLEAUX (façon Bootstrap : .tableau--raye, --compact, --survol)
+   ===================================================================== */
 .barre-filtres { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
 .barre-filtres .champ { margin: 0; flex: 1 1 180px; }
 .tableau { width: 100%; border-collapse: collapse; background: var(--blanc); }
@@ -203,6 +227,10 @@ main.contenu { padding: 20px 16px 110px; max-width: 1040px; margin: 0 auto; }
 .tableau td strong { white-space: nowrap; }
 .tableau td { padding: 12px; border-bottom: 1px solid var(--bord); vertical-align: middle; }
 .tableau tbody tr { cursor: pointer; } .tableau tbody tr:hover, .tableau tbody tr[aria-selected="true"] { background: var(--violet-clair); }
+.tableau--raye tbody tr:nth-child(even) { background: var(--fond); }
+.tableau--raye tbody tr:nth-child(even):hover { background: var(--violet-clair); }
+.tableau--compact th, .tableau--compact td { padding: 6px 10px; }
+.tableau--survol tbody tr { transition: background .12s; }
 .liste-detail { display: grid; gap: 16px; }
 .panneau-detail[hidden] { display: none; }
 @media (max-width: 599px) {
@@ -213,7 +241,9 @@ main.contenu { padding: 20px 16px 110px; max-width: 1040px; margin: 0 auto; }
   .tableau td::before { content: attr(data-label); color: var(--texte-2); font-size: 13px; }
 }
 
-/* ---- Modale, toasts, page de connexion -------------------------------- */
+/* =====================================================================
+   9. MODALE, TOASTS, SPLIT (connexion)
+   ===================================================================== */
 dialog.modale { border: 0; border-radius: 20px; padding: 0; width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-shadow: 0 24px 64px rgba(23,22,31,.25); }
 dialog.modale::backdrop { background: rgba(23,22,31,.5); }
 .modale-corps { padding: 24px; }
@@ -234,12 +264,48 @@ dialog.modale::backdrop { background: rgba(23,22,31,.5); }
 .split .volet { flex: 1; display: flex; justify-content: center; padding: 40px 20px; }
 .split .boite { width: 100%; max-width: 440px; }
 
-/* ---- États vides illustrés ------------------------------------------- */
+/* =====================================================================
+   10. ÉTATS VIDES ILLUSTRÉS + utilitaires « façon Bootstrap »
+   ===================================================================== */
 .vide-illustre { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 32px 16px; color: var(--texte-2); gap: 6px; }
 .vide-illustre .bulle { width: 64px; height: 64px; border-radius: 20px; background: var(--violet-clair); color: var(--violet-fonce); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
 .vide-illustre .bulle svg.i { width: 28px; height: 28px; }
 
-/* ---- Points de rupture ------------------------------------------------ */
+/* Utilitaires d'espacement façon Bootstrap (m-*, p-*, gap-*) */
+.m-0 { margin: 0 !important; } .m-1 { margin: 4px !important; } .m-2 { margin: 8px !important; } .m-3 { margin: 16px !important; } .m-4 { margin: 24px !important; }
+.mt-0 { margin-top: 0 !important; } .mt-1 { margin-top: 4px !important; } .mt-2 { margin-top: 8px !important; } .mt-3 { margin-top: 16px !important; } .mt-4 { margin-top: 24px !important; }
+.mb-0 { margin-bottom: 0 !important; } .mb-1 { margin-bottom: 4px !important; } .mb-2 { margin-bottom: 8px !important; } .mb-3 { margin-bottom: 16px !important; } .mb-4 { margin-bottom: 24px !important; }
+.p-0 { padding: 0 !important; } .p-1 { padding: 4px !important; } .p-2 { padding: 8px !important; } .p-3 { padding: 16px !important; } .p-4 { padding: 24px !important; }
+.gap-1 { gap: 4px !important; } .gap-2 { gap: 8px !important; } .gap-3 { gap: 16px !important; } .gap-4 { gap: 24px !important; }
+.flex { display: flex; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .justify-between { justify-content: space-between; }
+.texte-centre { text-align: center; } .texte-droite { text-align: right; }
+.fw-600 { font-weight: 600; } .fw-700 { font-weight: 700; }
+.w-100 { width: 100%; } .h-100 { height: 100%; }
+
+/* Grille de colonnes façon Bootstrap (12 colonnes, points de rupture 600/840/1200) */
+.rangee { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.col-12 { grid-column: span 12; }
+.col-6 { grid-column: span 6; }
+.col-4 { grid-column: span 4; }
+.col-3 { grid-column: span 3; }
+@media (min-width: 600px) {
+  .col-sm-6 { grid-column: span 6; }
+  .col-sm-4 { grid-column: span 4; }
+}
+@media (min-width: 840px) {
+  .col-md-6 { grid-column: span 6; }
+  .col-md-4 { grid-column: span 4; }
+  .col-md-3 { grid-column: span 3; }
+}
+@media (min-width: 1200px) {
+  .col-lg-6 { grid-column: span 6; }
+  .col-lg-4 { grid-column: span 4; }
+  .col-lg-3 { grid-column: span 3; }
+}
+
+/* =====================================================================
+   11. POINTS DE RUPTURE
+   ===================================================================== */
 @media (min-width: 600px) {
   .grille-2 { grid-template-columns: 1fr 1fr; }
   .compteurs { grid-template-columns: repeat(3, 1fr); }
@@ -253,7 +319,6 @@ dialog.modale::backdrop { background: rgba(23,22,31,.5); }
     border-right: 1px solid var(--bord); transform: none; box-shadow: none; width: auto; z-index: 1;
   }
   .app .nav-bas, .app--bureau .btn-menu, .app.bureau .btn-menu, .voile { display: none !important; }
-  /* Marque : on affiche celle de la nav latérale, on masque celle de l'en-tête sans casser la grille */
   .app .entete .marque, .marque--entete { display: none; }
   .marque--laterale { display: flex; margin-bottom: 12px; padding: 0 6px; }
   main.contenu { padding: 28px 32px 48px; }
@@ -271,7 +336,9 @@ dialog.modale::backdrop { background: rgba(23,22,31,.5); }
   .panneau-detail { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
 }
 
-/* ---- Accessibilité : contraste et mouvement -------------------------- */
+/* =====================================================================
+   12. ACCESSIBILITÉ : contraste et mouvement
+   ===================================================================== */
 @media (prefers-contrast: more) {
   .carte, .nav-bas, .entete { border-color: var(--texte-2); }
   .btn.secondaire { border-color: var(--violet); }
@@ -281,3 +348,70 @@ dialog.modale::backdrop { background: rgba(23,22,31,.5); }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .squelette::after { display: none; }
 }
+
+
+/* =====================================================================
+   13. COMPOSANTS CITOYEN (accueil, demandes, RDV, profil, nouvelle demande)
+   ===================================================================== */
+/* Bouton d'action principal (accueil citoyen) */
+.btn-bloc-action { width: 100%; min-height: 56px; font-size: 16px; }
+@media (min-width: 600px) { .btn-bloc-action { width: auto; min-height: 48px; font-size: 15px; } }
+
+/* Carte demande : carte + ligne interne (compatible avec le JS existant) */
+.demande-carte { background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); margin-bottom: 10px; overflow: hidden; }
+.demande-carte .ligne { border-bottom: 0; min-height: 64px; }
+.demande-carte .ligne:hover { background: var(--fond); }
+.demande-carte + .demande-carte { margin-top: 0; }
+
+/* Bloc date du prochain rendez-vous */
+.rdv-carte { display: flex; gap: 14px; align-items: center; padding: 14px; background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); }
+.rdv-carte__date { flex: none; width: 64px; min-height: 64px; background: var(--violet-clair); color: var(--violet-fonce); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; text-align: center; padding: 6px; }
+.rdv-carte__date .jour { font-size: 22px; font-weight: 700; }
+.rdv-carte__date .mois { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.rdv-carte__infos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.rdv-carte__infos .titre { font-weight: 700; }
+.rdv-carte__infos .sous { font-size: 14px; color: var(--texte-2); }
+
+/* Choix de type de demande (nouvelle_demande) */
+.carte-choix { display: flex; gap: 14px; align-items: center; padding: 16px; background: var(--blanc); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); text-decoration: none; color: inherit; transition: box-shadow .15s, border-color .15s; }
+.carte-choix:hover { box-shadow: 0 8px 24px rgba(23,22,31,.12); border-color: var(--violet-clair); }
+.carte-choix__icone { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--violet-clair); color: var(--violet-fonce); display: flex; align-items: center; justify-content: center; }
+.carte-choix__texte { flex: 1; min-width: 0; }
+.carte-choix__texte .titre { font-weight: 700; display: block; }
+.carte-choix__texte .sous { font-size: 14px; color: var(--texte-2); display: block; }
+.carte-choix__chevron { flex: none; color: var(--texte-2); }
+
+/* Calendrier de rendez-vous */
+.calendrier { display: grid; gap: 10px; }
+.calendrier .jour-option label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--blanc); cursor: pointer; font-weight: 500; }
+.calendrier .jour-option label:has(input:checked) { border-color: var(--violet); background: var(--violet-clair); }
+.calendrier .jour-option .compte { font-size: 13px; color: var(--texte-2); margin-left: auto; }
+.creneau { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--blanc); cursor: pointer; }
+.creneau:has(input:checked) { border-color: var(--violet); background: var(--violet-clair); }
+.creneau__heure { font-weight: 700; }
+.creneau__centre { font-size: 14px; color: var(--texte-2); }
+.creneau__places { margin-left: auto; font-size: 13px; color: var(--texte-2); }
+.creneau--complet { opacity: .55; cursor: not-allowed; text-decoration: line-through; }
+.creneau--complet input { cursor: not-allowed; }
+
+/* Écrans connexion / inscription */
+.auth-entete { display: flex; align-items: center; gap: 12px; }
+.auth-marque { width: 44px; height: 44px; border-radius: 12px; background: var(--violet-clair); color: var(--violet-fonce); display: flex; align-items: center; justify-content: center; flex: none; }
+.auth-marque__texte strong { display: block; }
+.auth-titre { margin: 0 0 4px; }
+.auth-sous-titre { color: var(--texte-2); margin: 0 0 16px; }
+
+/* Colonne latérale connexion / inscription */
+.cote-marque { display: flex; align-items: center; gap: 12px; }
+.cote-marque__logo { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; }
+.cote-hero { font-size: 32px; line-height: 1.3; margin: 0 0 16px; }
+.cote-notes { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cote-notes li { font-size: 15px; }
+.cote-mention { font-size: 14px; opacity: .9; margin: 0; }
+
+/* Entête du stepper (centralise la marge qui était en style inline) */
+.stepper-entete .etape-titre { margin: 2px 0 0; }
+
+/* Icône dans .vide-illustre : espacement déjà géré mais on ajoute un titre/sous-titre */
+.vide-illustre .titre { font-weight: 600; color: var(--texte); }
+.vide-illustre .sous { font-size: 14px; }
