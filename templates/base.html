@@ -7,6 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%235f3add'/%3E%3Cpath d='m8 12.5 3 3 5-6' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>{% block titre %}État civil en ligne{% endblock %} – État civil en ligne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
@@ -14,7 +15,7 @@
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 {% include "partials/icones.html" %}
 {% block corps %}{% endblock %}
-<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
 <script src="{% static 'js/core.js' %}"></script>
 {% block scripts %}{% endblock %}
 </body>
