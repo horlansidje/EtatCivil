@@ -5,14 +5,13 @@
   {% include "public/_cote.html" %}
   <main class="volet" id="contenu">
     <div class="boite pile">
-      <div style="display:flex;align-items:center;gap:12px">
-        <span class="logo" style="width:44px;height:44px;border-radius:12px;background:var(--violet-clair);color:var(--violet-fonce);display:flex;align-items:center;justify-content:center">
-          <svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
-        <div><strong>État civil en ligne</strong><div class="petit muted">Actes de naissance et de mariage</div></div>
+      <div class="auth-entete">
+        <span class="auth-marque"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span>
+        <div class="auth-marque__texte"><strong>État civil en ligne</strong><div class="petit muted">Actes de naissance et de mariage</div></div>
       </div>
       <div>
-        <h1>Connexion</h1>
-        <p class="muted">Saisissez l'identifiant et le mot de passe qui vous ont été attribués.</p>
+        <h1 class="auth-titre">Connexion</h1>
+        <p class="auth-sous-titre">Saisissez l'identifiant et le mot de passe qui vous ont été attribués.</p>
       </div>
       <form id="form-connexion" novalidate>
         <div class="champ">
@@ -30,28 +29,28 @@
         </div>
         <button class="btn bloc" type="submit">Se connecter</button>
       </form>
-      <p class="muted" style="text-align:center">Pas encore de compte ? <a href="/inscription/">Créer mon compte citoyen</a></p>
+      <p class="muted texte-centre">Pas encore de compte ? <a href="/inscription/">Créer mon compte citoyen</a></p>
     </div>
   </main>
 </div>
 {% endblock %}
 {% block scripts %}
 <script>
-(() => {
-  const form = EC.$("#form-connexion");
-  EC.activerValidationSortie(form);
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    EC.effacerErreurs(form);
-    if (!EC.validerChamps(form)) return;
-    const bouton = EC.$("button[type=submit]", form);
-    try {
-      await EC.soumettre(bouton, () => EC.api("/auth/connexion/", { methode: "POST", corps: EC.lireFormulaire(form) }));
-      const suivant = new URLSearchParams(location.search).get("suivant");
-      // « / » redirige vers l'accueil du rôle (apps/web/views.py, accueil_du_role).
-      location.href = suivant && suivant.startsWith("/") && !suivant.startsWith("//") ? suivant : "/";
-    } catch (err) { EC.afficherErreur(err, form); }
-  });
-})();
+  (() => {
+    const form = EC.$("#form-connexion");
+    EC.activerValidationSortie(form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      EC.effacerErreurs(form);
+      if (!EC.validerChamps(form)) return;
+      const bouton = EC.$("button[type=submit]", form);
+      try {
+        await EC.soumettre(bouton, () => EC.api("/auth/connexion/", { methode: "POST", corps: EC.lireFormulaire(form) }));
+        const suivant = new URLSearchParams(location.search).get("suivant");
+        // « / » redirige vers l'accueil du rôle (apps/web/views.py, accueil_du_role).
+        location.href = suivant && suivant.startsWith("/") && !suivant.startsWith("//") ? suivant : "/";
+      } catch (err) { EC.afficherErreur(err, form); }
+    });
+  })();
 </script>
 {% endblock %}
